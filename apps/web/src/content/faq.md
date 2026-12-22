@@ -4,7 +4,7 @@ Format: `intent`, hints → reply. A `||` is a turn break (each part ≤ 22 word
 
 ## who
 hints: who, yoyo, yoav, about, you, yourself, introduce, guy
-→ `[[become:curls]] I'm Yoyo, a software engineer who builds products with AI agents. || [[become:cap]] Computer Science and Entrepreneurship at Reichman. Self-taught developer before that. [[chips:What are you like?|What have you built?|How do I reach you?]]`
+→ `[[become:curls]] I'm Yoyo, a software engineer who builds products. || [[become:cap]] Computer Science and Entrepreneurship at Reichman. Self-taught developer before that. [[chips:What are you like?|What have you built?|How do I reach you?]]`
 
 ## built
 hints: built, shipped, projects, work, portfolio, made, show me

@@ -27,7 +27,7 @@ export const FAQ_INTENTS: readonly FaqIntent[] = [
       "introduce",
       "guy"
     ],
-    "reply": "[[become:curls]] I'm Yoyo, a software engineer who builds products with AI agents. || [[become:cap]] Computer Science and Entrepreneurship at Reichman. Self-taught developer before that. [[chips:What are you like?|What have you built?|How do I reach you?]]"
+    "reply": "[[become:curls]] I'm Yoyo, a software engineer who builds products. || [[become:cap]] Computer Science and Entrepreneurship at Reichman. Self-taught developer before that. [[chips:What are you like?|What have you built?|How do I reach you?]]"
   },
   {
     "id": "built",

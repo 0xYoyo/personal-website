@@ -106,7 +106,7 @@ describe('fallback state machine', () => {
     await brain.send('how old are you, yoyo?'); // the scripted best match is `who`
     expect(rec.events.at(-1)).toMatchObject({ type: 'end', mode: 'scripted' });
     const turns = rec.turns();
-    expect(turns[0]).toBe("I'm Yoyo, a software engineer who builds products with AI agents.");
+    expect(turns[0]).toBe("I'm Yoyo, a software engineer who builds products.");
     expect(turns[1]).toBe('Computer Science and Entrepreneurship at Reichman. Self-taught developer before that.');
     expect(turns).toHaveLength(2);
     expect(rec.text()).not.toContain(RESTING_LINE);
@@ -120,7 +120,7 @@ describe('fallback state machine', () => {
     await brain.send('how old are you, yoyo?');
     const turns = rec.turns();
     expect(turns[0]).toBe(RESTING_LINE);
-    expect(turns[1]).toBe("I'm Yoyo, a software engineer who builds products with AI agents.");
+    expect(turns[1]).toBe("I'm Yoyo, a software engineer who builds products.");
   });
 
   it('after 2 live failures, scripted for the rest of the session (no more fetches)', async () => {

@@ -22,7 +22,7 @@ describe('adapter: turns', () => {
     const r = record();
     const reply = await brain.send('who is yoyo?', r.h);
     expect(reply.turns).toEqual([
-      "I'm Yoyo, a software engineer who builds products with AI agents.",
+      "I'm Yoyo, a software engineer who builds products.",
       'Computer Science and Entrepreneurship at Reichman. Self-taught developer before that.',
     ]);
     expect(r.turns()).toEqual(reply.turns);
