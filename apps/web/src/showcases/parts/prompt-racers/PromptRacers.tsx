@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { useOnscreen, type ShowcaseProps } from '../../lib/clock';
 import { footageUrl } from '../../config';
 import './prompt-racers.css';
@@ -11,16 +11,7 @@ export function PromptRacers({ reducedMotion, playing = true, seek }: ShowcasePr
   const ref = useRef<HTMLDivElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const onscreen = useOnscreen(ref);
-  const [prefersRm, setPrefersRm] = useState(false);
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    setPrefersRm(mq.matches);
-    const on = () => setPrefersRm(mq.matches);
-    mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
-  }, []);
-  const still = !!reducedMotion || prefersRm;
+  const still = !!reducedMotion;
   const shouldPlay = !still && playing && onscreen && seek === undefined;
 
   useEffect(() => {

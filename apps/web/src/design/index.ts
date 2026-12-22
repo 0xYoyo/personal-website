@@ -19,8 +19,8 @@ export function applyScene(mode: SceneMode): void {
   document.querySelector('meta[name="theme-color"]')?.setAttribute('content', SCENE[mode].scene);
 }
 
-export const prefersReducedMotion = (): boolean =>
-  typeof matchMedia === 'function' && matchMedia('(prefers-reduced-motion: reduce)').matches;
+/** Always false: every visitor gets the same site, whatever the OS "reduce motion" / Windows "Animation effects" switch says. */
+export const prefersReducedMotion = (): boolean => false;
 
 export const isMobileViewport = (): boolean => typeof innerWidth === 'number' && innerWidth <= 720;
 

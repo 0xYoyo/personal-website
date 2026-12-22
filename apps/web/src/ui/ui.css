@@ -145,12 +145,6 @@
     opacity: 0;
   }
 }
-@media (prefers-reduced-motion: reduce) {
-  .y-w {
-    animation: none;
-  }
-}
-
 @keyframes y-line-in {
   from {
     opacity: 0;

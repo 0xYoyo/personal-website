@@ -1,28 +1,12 @@
 import { useEffect, useRef, useState, type RefObject } from 'react';
 
 export interface ShowcaseProps {
-  /** Render one static key frame, no motion. Also forced on by `prefers-reduced-motion: reduce`. */
+  /** Render one static key frame, no motion. */
   reducedMotion?: boolean;
   /** false pauses the loop where it is. Default true. The loop also pauses offscreen and in hidden tabs. */
   playing?: boolean;
   /** QA only: render exactly this time (seconds into the loop) and do not animate. */
   seek?: number;
-}
-
-function usePrefersReducedMotion(): boolean {
-  const [rm, setRm] = useState(() =>
-    typeof window !== 'undefined' && typeof window.matchMedia === 'function'
-      ? window.matchMedia('(prefers-reduced-motion: reduce)').matches
-      : false,
-  );
-  useEffect(() => {
-    if (typeof window === 'undefined' || typeof window.matchMedia !== 'function') return;
-    const mq = window.matchMedia('(prefers-reduced-motion: reduce)');
-    const on = () => setRm(mq.matches);
-    mq.addEventListener?.('change', on);
-    return () => mq.removeEventListener?.('change', on);
-  }, []);
-  return rm;
 }
 
 /** True while the element intersects the viewport (true when IntersectionObserver is unavailable). */
@@ -70,10 +54,9 @@ export function useLoop(
   keyTime: number,
   { reducedMotion, playing = true, seek }: ShowcaseProps,
 ): LoopState {
-  const prefersRm = usePrefersReducedMotion();
   const onscreen = useOnscreen(ref);
   const visible = usePageVisible();
-  const still = !!reducedMotion || prefersRm;
+  const still = !!reducedMotion;
   const running = !still && seek === undefined && playing && onscreen && visible;
   const [t, setT] = useState(0);
   const tRef = useRef(0);

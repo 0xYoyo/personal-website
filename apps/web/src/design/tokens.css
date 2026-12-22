@@ -96,12 +96,3 @@ html[data-scene='light'] {
     --bar-h: 52px;
   }
 }
-
-@media (prefers-reduced-motion: reduce) {
-  :root {
-    --dur-1: 0ms;
-    --dur-2: 0ms;
-    --dur-3: 0ms;
-    --slide: 0px;
-  }
-}
